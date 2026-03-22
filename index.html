@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amorcito Bellooo🌻</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(#fdf6e3, #f8e7c9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+.fondo {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+.girasol {
+    position: absolute;
+    animation: caer linear infinite;
+}
+@keyframes caer {
+    0% { transform: translateY(-100px) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+.container {
+    width: 90%;
+    max-width: 500px;
+    height: 90vh;
+    background: #ffffff;
+    border-radius: 25px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 2;
+    overflow: visible;
+}
+.decor-flor {
+    position: absolute;
+    width: 180px;
+    z-index: 5;
+    pointer-events: none;
+}
+.flor1 {
+    top: -60px;
+    left: -60px;
+}
+.flor2 {
+    bottom: -60px;
+    right: -60px;
+}
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 25px;
+}
+.slide.active {
+    display: flex;
+}
+h1 {
+    color: #6b8e23;
+    font-size: 42px;
+    text-align: center;
+}
+.slide p {
+    text-align: center;
+    color: #5c7a2c;
+    font-size: 18px;
+}
+.slide img, .slide video {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 10px;
+    border-radius: 15px;
+}
+.botones {
+    position: absolute;
+    bottom: 15px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+.botones button {
+    background: #8fbf5a;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 14px;
+    cursor: pointer;
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+.carta-slide {
+    justify-content: center;
+    align-items: center;
+}
+.hoja-carta {
+    width: 85%;
+    max-width: 380px;
+    height: 85%;
+    background: #fffef8;
+    padding: 30px 25px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    overflow-y: auto;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #222;
+    text-align: justify;
+}
+.fecha {
+    text-align: right;
+    margin-bottom: 20px;
+}
+.destinatario {
+    margin-bottom: 15px;
+    text-align: left;
+}
+.hoja-carta p {
+    margin-bottom: 16px;
+}
+.despedida {
+    margin-top: 20px;
+}
+.firma {
+    margin-top: 5px;
+}
+</style>
+</head>
+<body>
+
+    <audio id="musica" loop>
+    <source src="music/Sufjan Stevens - Mystery of Love (Official Instrumental).mp3" type="audio/mpeg">
+</audio>
+<div class="fondo" id="fondo"></div>
+<div class="container">
+<img class="decor-flor flor1" src="https://png.pngtree.com/.../pngtree-yellow-flowers...">
+<img class="decor-flor flor2" src="https://png.pngtree.com/.../pngtree-yellow-flowers..."
+<!-- SLIDE 1 -->
+<div class="slide active">
+    <h1>Para mi bonita 💛</h1>
+    <p>Con mucho cariño</p>
+    <video autoplay muted loop playsinline>
+    <source src="assets/flowers-bear.mp4" type="video/mp4">
+</video>
+    <div class="botones">
+        <button onclick="nextSlide()">Siguiente ➜</button>
+    </div>
+</div>
+<div class="slide">
+    <p>Aunque la distancia exista,<br>tus flores amarillas siempre llegarán 🌻</p>
+    <!-- <video autoplay muted loop playsinline>
+    <source src="assets/flowers-bear.mp4" type="video/mp4">
+</video> -->
+    <div class="botones">
+        <button onclick="prevSlide()">←</button>
+        <button onclick="nextSlide()">→</button>
+    </div>
+</div>
+<div class="slide">
+    <p>Cada flor es un pequeño recordatorio<br>de lo especial que eres 💖</p>
+    <!-- <video autoplay muted loop playsinline>
+    <source src="assets/flowers-bear.mp4" type="video/mp4">
+</video> -->
+    <div class="botones">
+        <button onclick="prevSlide()">←</button>
+        <button onclick="nextSlide()">→</button>
+    </div>
+</div>
+<div class="slide">
+    <p>Tengo una sorpresa más para ti ✨</p>
+    <video autoplay muted loop playsinline>
+    <source src="assets/love-bear.mp4" type="video/mp4">
+</video>
+    <div class="botones">
+        <button onclick="prevSlide()">←</button>
+        <button onclick="goTo(4)">Abrir carta 💌</button>
+    </div>
+</div>
+<div class="slide carta-slide">
+    <div class="hoja-carta">
+        <div class="fecha">21 de septiembre 🌻</div>
+        <p class="destinatario"><strong>Querida Antonella,</strong></p>
+<p>
+Sé que han sido semanas complicadas, y aun así quiero agradecerte porque, a pesar de todo, sigues conmigo. Te quiero, te adoro, te extraño… y te amo. Sé que es una palabra fuerte, pero es exactamente lo que siento, y soy completamente sincero al decirlo.</p>
+<p>
+Me he dado cuenta de que el camino no será fácil, pero aún así deseo recorrerlo contigo. Solo espero que puedas quererme con la misma intensidad con la que yo te quiero, que puedas respetarme como yo lo haría contigo, que puedas defenderme como yo lo haría por ti, y que cuides de mis debilidades, así como yo cuidaré de las tuyas.</p>
+<p>
+Oro por ti siempre, y cada noche le pido a Dios que, en un futuro, podamos estar juntos; que podamos coincidir en el momento correcto, y amarnos tal y como somos, sin miedo y con el corazón abierto.</p>
+<p>
+    Porque al final, lo más valioso siempre será eso: los momentos compartidos, 
+    las emociones sinceras y todo aquello que, sin darnos cuenta, va construyendo algo bonito entre nosotros.
+</p>
+        <p class="despedida">Con cariño,</p>
+        <p class="firma"><strong>Jordy - Tu developer enamorado...💛</strong></p>
+    </div>
+    <div class="botones">
+        <button onclick="goTo(0)">🏠 Inicio</button>
+        <button onclick="prevSlide()">←</button>
+    </div>
+</div>
+</div>
+<script>
+
+    let started = false;
+
+document.body.addEventListener("click", function () {
+    if (!started) {
+        document.getElementById("musica").play();
+        started = true;
+    }
+});
+
+let current = 0;
+const slides = document.querySelectorAll(".slide");
+function showSlide(index) {
+    slides[current].classList.remove("active");
+    current = index;
+    slides[current].classList.add("active");
+}
+function nextSlide() {
+    let next = current + 1;
+    if (next >= slides.length) next = 0;
+    showSlide(next);
+}
+function prevSlide() {
+    let prev = current - 1;
+    if (prev < 0) prev = slides.length - 1;
+    showSlide(prev);
+}
+function goTo(index) {
+    showSlide(index);
+}
+const fondo = document.getElementById("fondo");
+for (let i = 0; i < 25; i++) {
+    let flor = document.createElement("img");
+    flor.src = "https://www.pngmart.com/files/4/Sunflower-PNG-HD.png";
+    flor.className = "girasol";
+    flor.style.left = Math.random() * 100 + "vw";
+    flor.style.animationDuration = (5 + Math.random() * 5) + "s";
+    flor.style.width = (25 + Math.random() * 35) + "px";
+    fondo.appendChild(flor);
+}
+
+</script>
+</body>
+</html>
